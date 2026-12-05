@@ -1,0 +1,2139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catálogos Oficiales • Neifer Becerra</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       VARIABLES Y ESTILOS GENERALES
+       ========================================================================= */
+    :root {
+      --bg: #f5f6fa;
+      --surface: #ffffff;
+      --surface-soft: #f1f4f9;
+      --ink: #0f172a;
+      --muted: #526077;
+      --dark-bar: #090d16;
+      --rose: #e11d48;
+      --rose-bg: #ffe4e6;
+      --rose-text: #be123c;
+      --mint-bg: #dcfce7;
+      --mint-text: #15803d;
+      --wa: #16a34a;
+      --wa-dark: #15803d;
+      --border: #e2e8f0;
+      --danger: #b91c1c;
+      --radius-xl: 20px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --shadow-card: 0 12px 26px -14px rgba(15, 23, 42, 0.16);
+      --shadow-wa: 0 14px 28px -10px rgba(22, 163, 74, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 92px;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font-family: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* =========================================================================
+       BARRA SUPERIOR OSCURA Y CABECERA PRINCIPAL
+       ========================================================================= */
+    .top-announcement {
+      background: var(--dark-bar);
+      color: #f8fafc;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-align: center;
+      flex-wrap: wrap;
+    }
+
+    .top-check {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: #22c55e;
+      color: #052e16;
+      display: inline-grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .top-dot {
+      color: #64748b;
+    }
+
+    .main-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .brand-emblem {
+      width: 52px;
+      height: 52px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #fb7185 0%, #e11d48 55%, #f97316 100%);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 10px 20px -8px rgba(225, 29, 72, 0.45);
+    }
+
+    .badges-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 5px;
+    }
+
+    .pill-asesor {
+      background: var(--rose-bg);
+      color: var(--rose-text);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .pill-directo {
+      background: var(--mint-bg);
+      color: var(--mint-text);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .site-title {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.22;
+      letter-spacing: -0.015em;
+    }
+
+    .site-subtitle {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    /* =========================================================================
+       BOTONES
+       ========================================================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 15px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--surface-soft);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-dark {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+
+    .btn-dark:hover {
+      background: #1e293b;
+    }
+
+    .btn-teal {
+      background: #0f766e;
+      color: #ffffff;
+      border-color: #0f766e;
+    }
+
+    .btn-teal:hover {
+      background: #115e59;
+    }
+
+    .btn-wa {
+      background: var(--wa);
+      color: #ffffff;
+      border-color: var(--wa);
+      box-shadow: 0 8px 18px -8px rgba(22, 163, 74, 0.5);
+    }
+
+    .btn-wa:hover {
+      background: var(--wa-dark);
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 12.5px;
+      border-radius: 10px;
+    }
+
+    .btn-danger-outline {
+      background: #ffffff;
+      color: var(--danger);
+      border-color: #fecaca;
+    }
+
+    .btn-danger-outline:hover {
+      background: #fef2f2;
+    }
+
+    /* =========================================================================
+       BÚSQUEDA Y FILTROS POR CATEGORÍA
+       ========================================================================= */
+    .filter-zone {
+      padding: 16px 0 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 8px 12px 8px 14px;
+      box-shadow: 0 4px 14px -10px rgba(15, 23, 42, 0.2);
+    }
+
+    .search-box input {
+      flex: 1;
+      min-width: 0;
+      border: 0;
+      outline: none;
+      background: transparent;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .search-box input::placeholder {
+      color: #94a3b8;
+    }
+
+    .pills-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .pills-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .cat-pill.active {
+      background: var(--dark-bar);
+      color: #ffffff;
+      border-color: var(--dark-bar);
+    }
+
+    /* =========================================================================
+       SECCIONES: REVISTAS Y CAMPAÑAS, PRODUCTOS Y CÁPSULAS DE VIDEO
+       ========================================================================= */
+    .sec-block {
+      margin-top: 26px;
+    }
+
+    .sec-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 4px;
+    }
+
+    .sec-kicker.blue {
+      color: #2563eb;
+    }
+
+    .sec-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+
+    .sec-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    /* Revistas y Campañas */
+    .campaigns-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .campaign-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .campaign-card.soon-card {
+      opacity: 0.78;
+      background: #fafbfe;
+    }
+
+    .campaign-media {
+      aspect-ratio: 16 / 9;
+      background: var(--surface-soft);
+      overflow: hidden;
+    }
+
+    .campaign-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .campaign-body {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex: 1;
+    }
+
+    .campaign-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .campaign-name {
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .campaign-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .status-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .status-badge.active {
+      background: var(--mint-bg);
+      color: var(--mint-text);
+    }
+
+    .status-badge.soon {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .cycle-pill {
+      display: inline-block;
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      width: fit-content;
+    }
+
+    .campaign-desc {
+      font-size: 13px;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .btn-pair {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: auto;
+    }
+
+    /* Productos de Campaña */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-thumb {
+      aspect-ratio: 4 / 3;
+      background: var(--surface-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .product-brand-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(9, 13, 22, 0.86);
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .product-body {
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .product-cat-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--rose-text);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .product-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .product-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    /* Videos y Cápsulas de Revista */
+    .videos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .video-card {
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      color: #ffffff;
+      min-height: 245px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .video-card.theme-belcorp {
+      background: linear-gradient(155deg, #fb7185 0%, #e11d48 55%, #9f1239 100%);
+    }
+
+    .video-card.theme-leonisa {
+      background: linear-gradient(155deg, #a78bfa 0%, #7c3aed 55%, #4c1d95 100%);
+    }
+
+    .video-card.theme-novaventa {
+      background: linear-gradient(155deg, #fb923c 0%, #ea580c 55%, #9a3412 100%);
+    }
+
+    .video-card.theme-natura {
+      background: linear-gradient(155deg, #2dd4bf 0%, #0f766e 55%, #115e59 100%);
+    }
+
+    .video-card.theme-avon {
+      background: linear-gradient(155deg, #f472b6 0%, #db2777 55%, #831843 100%);
+    }
+
+    .video-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .video-chip {
+      background: rgba(15, 23, 42, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .video-play-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.26);
+      border: 0;
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .video-center {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .video-icon-box {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+    }
+
+    .video-heading {
+      font-size: 16.5px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .video-copy {
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .video-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-play-link {
+      background: transparent;
+      border: 0;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* =========================================================================
+       WHATSAPP FLOTANTE Y PIE DE PÁGINA
+       ========================================================================= */
+    .wa-floating {
+      position: fixed;
+      right: 16px;
+      bottom: 18px;
+      z-index: 45;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--wa);
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 2px solid #ffffff;
+      box-shadow: var(--shadow-wa);
+    }
+
+    .wa-floating:hover {
+      background: var(--wa-dark);
+    }
+
+    .wa-float-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .wa-float-small {
+      font-size: 10px;
+      font-weight: 600;
+      opacity: 0.92;
+    }
+
+    .wa-float-num {
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .footer-bar {
+      margin-top: 44px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 20px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* =========================================================================
+       MODALES (VIDEO, PIN Y PANEL PRIVADO)
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 13, 22, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 70;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-window {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      width: 100%;
+      max-width: 820px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(9, 13, 22, 0.34);
+    }
+
+    .modal-window.small {
+      max-width: 420px;
+    }
+
+    .modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .modal-top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .modal-heading {
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .modal-caption {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .modal-content {
+      padding: 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+
+    .video-stage {
+      background: var(--dark-bar);
+      border-radius: 14px;
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .video-stage iframe,
+    .video-stage video {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    /* Pestañas bien visibles y sin cortes */
+    .admin-tabs-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      background: var(--surface-soft);
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      flex-shrink: 0;
+    }
+
+    .admin-tab-btn {
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .admin-tab-btn.active {
+      background: var(--dark-bar);
+      color: #ffffff;
+      border-color: var(--dark-bar);
+    }
+
+    .box-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 15px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .fields-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .field-item {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-item label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .field-item input,
+    .field-item select,
+    .field-item textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 14px;
+    }
+
+    .field-item textarea {
+      min-height: 68px;
+      resize: vertical;
+    }
+
+    .alert-msg {
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      display: none;
+    }
+
+    .alert-msg.show {
+      display: block;
+    }
+
+    .alert-ok {
+      background: var(--mint-bg);
+      color: var(--mint-text);
+      border: 1px solid #86efac;
+    }
+
+    .alert-err {
+      background: #fee2e2;
+      color: var(--danger);
+      border: 1px solid #fca5a5;
+    }
+
+    .row-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-soft);
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 600px) {
+      .site-title {
+        font-size: 18px;
+      }
+      .wa-floating {
+        right: 12px;
+        bottom: 14px;
+        padding: 9px 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Franja superior oscura -->
+  <div class="top-announcement">
+    <span class="top-check">✓</span>
+    <span>Asesor Autorizado</span>
+    <span class="top-dot">•</span>
+    <span>Compra directo en tienda oficial con envío a domicilio en Colombia</span>
+  </div>
+
+  <!-- Cabecera principal -->
+  <header class="main-header">
+    <div class="container header-row">
+      <div class="brand-group">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+            <path d="M3 6h18"></path>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="badges-line">
+            <span class="pill-asesor">ASESOR AUTORIZADO</span>
+            <span class="pill-directo">Compra directa en tienda oficial</span>
+          </div>
+          <h1 class="site-title">Catálogos Oficiales • Neifer Becerra</h1>
+          <p class="site-subtitle">Elige tu marca, revisa las campañas y compra directo en la tienda oficial sin intermediarios.</p>
+        </div>
+      </div>
+
+      <a class="btn btn-wa" id="topWaBtn" target="_blank" rel="noopener noreferrer">
+        <span>💬 WhatsApp</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Búsqueda y categorías -->
+    <section class="filter-zone" aria-label="Búsqueda y categorías">
+      <div class="search-box">
+        <span aria-hidden="true">🔍</span>
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Buscar perfume, maquillaje, ropa interior, hogar, Ésika, Leonisa, Novaventa..."
+        />
+        <button class="btn btn-sm" id="clearFilterBtn" type="button">Limpiar</button>
+      </div>
+
+      <div class="pills-row" id="categoryFilterRow"></div>
+    </section>
+
+    <!-- Sección Revistas y Campañas -->
+    <section class="sec-block" id="revistas">
+      <div class="sec-kicker blue">📖 REVISTAS Y CAMPAÑAS</div>
+      <h2 class="sec-title">Tiendas Oficiales por Marca</h2>
+      <p class="sec-sub">Campañas separadas por revista con enlace directo a tienda y consulta por WhatsApp.</p>
+      <div class="campaigns-grid" id="campaignsGrid"></div>
+    </section>
+
+    <!-- Sección Productos de Campaña -->
+    <section class="sec-block" id="productos">
+      <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+        <div>
+          <div class="sec-kicker blue">🛍️ PRODUCTOS DE CAMPAÑA</div>
+          <h2 class="sec-title">Destacados de Revista</h2>
+          <p class="sec-sub">Filtra por categoría o marca y pide directo o solicita asesoría por WhatsApp.</p>
+        </div>
+        <div class="pills-row" id="brandFilterRow"></div>
+      </div>
+      <div class="products-grid" id="productsGrid"></div>
+    </section>
+
+    <!-- Sección Videos y Cápsulas de Revista -->
+    <section class="sec-block" id="videos">
+      <div class="sec-kicker">🎬 VIDEOS Y CÁPSULAS DE REVISTA</div>
+      <h2 class="sec-title">Cápsulas Publicitarias de Marca</h2>
+      <p class="sec-sub">Abre el reproductor modal para ver cada cápsula o ir directo a la tienda oficial.</p>
+      <div class="videos-grid" id="videosGrid"></div>
+    </section>
+  </main>
+
+  <!-- Botón flotante WhatsApp -->
+  <a class="wa-floating" id="floatWaBtn" target="_blank" rel="noopener noreferrer">
+    <span style="font-size: 20px;" aria-hidden="true">💬</span>
+    <span class="wa-float-text">
+      <span class="wa-float-small">Asistencia directa</span>
+      <span class="wa-float-num" id="floatWaDisplay">+57 300 805 7874</span>
+    </span>
+  </a>
+
+  <!-- Pie de página -->
+  <footer class="footer-bar">
+    <div class="container footer-inner">
+      <div>
+        <strong>Neifer Becerra Sepúlveda</strong> • Asesor Autorizado • Envío directo a domicilio en Colombia
+      </div>
+      <button class="btn btn-sm" id="openAdminBtn" type="button">
+        🔒 Panel Privado
+      </button>
+    </div>
+  </footer>
+
+  <!-- Modal Reproductor de Cápsulas -->
+  <div class="modal-backdrop" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle">
+    <div class="modal-window">
+      <div class="modal-top">
+        <div>
+          <div class="modal-heading" id="videoModalTitle">Cápsula de Campaña</div>
+          <div class="modal-caption" id="videoModalSub"></div>
+        </div>
+        <div class="modal-top-actions">
+          <button class="btn btn-sm" id="closeVideoModalBtn" type="button">✕</button>
+        </div>
+      </div>
+      <div class="modal-content">
+        <div class="video-stage" id="videoStage"></div>
+        <div class="btn-pair">
+          <a class="btn btn-dark btn-sm" id="videoModalStoreLink" target="_blank" rel="noopener noreferrer">Ir a tienda oficial</a>
+          <a class="btn btn-wa btn-sm" id="videoModalWaLink" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Acceso PIN -->
+  <div class="modal-backdrop" id="pinModal" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
+    <div class="modal-window small">
+      <div class="modal-top">
+        <div>
+          <div class="modal-heading" id="pinModalTitle">Panel Privado</div>
+          <div class="modal-caption">Ingresa tu clave PIN para administrar</div>
+        </div>
+        <button class="btn btn-sm" id="closePinModalBtn" type="button">✕</button>
+      </div>
+      <form class="modal-content" id="pinForm">
+        <div class="alert-msg alert-err" id="pinError">Clave PIN incorrecta. Inténtalo de nuevo.</div>
+        <div class="field-item">
+          <label for="pinEntry">Clave PIN</label>
+          <input type="password" id="pinEntry" inputmode="numeric" autocomplete="current-password" placeholder="Ingresa tu PIN" required />
+        </div>
+        <button class="btn btn-dark" type="submit">Entrar al Panel</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Panel Privado -->
+  <div class="modal-backdrop" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+    <div class="modal-window">
+      <div class="modal-top">
+        <div>
+          <div class="modal-heading" id="adminModalTitle">Panel Privado • Administración</div>
+          <div class="modal-caption">Administra campañas, productos, cápsulas, clave PIN y descarga tu HTML</div>
+        </div>
+        <div class="modal-top-actions">
+          <button class="btn btn-teal btn-sm" id="headerDownloadHtmlBtn" type="button">⬇ Descargar HTML</button>
+          <button class="btn btn-sm" id="closeAdminModalBtn" type="button">✕</button>
+        </div>
+      </div>
+
+      <div class="admin-tabs-strip" role="tablist">
+        <button class="admin-tab-btn active" data-tab="campaigns" type="button">1. Campañas</button>
+        <button class="admin-tab-btn" data-tab="products" type="button">2. Productos</button>
+        <button class="admin-tab-btn" data-tab="videos" type="button">3. Cápsulas y Videos</button>
+        <button class="admin-tab-btn" data-tab="security" type="button">4. Seguridad y PIN</button>
+      </div>
+
+      <div class="modal-content">
+        <div class="alert-msg alert-ok" id="adminAlertOk"></div>
+        <div class="alert-msg alert-err" id="adminAlertErr"></div>
+
+        <!-- 1. Campañas -->
+        <div id="tab-campaigns" class="admin-pane">
+          <div id="campaignFormsList" style="display: flex; flex-direction: column; gap: 12px;"></div>
+        </div>
+
+        <!-- 2. Productos -->
+        <div id="tab-products" class="admin-pane" style="display: none;">
+          <form class="box-card" id="productForm">
+            <div style="font-weight: 800; font-size: 15px;">Agregar producto de campaña</div>
+            <div class="fields-grid">
+              <div class="field-item">
+                <label for="newProdBrand">Marca</label>
+                <select id="newProdBrand" required></select>
+              </div>
+              <div class="field-item">
+                <label for="newProdCat">Categoría</label>
+                <select id="newProdCat">
+                  <option value="Perfumería">Perfumería</option>
+                  <option value="Maquillaje y Rostro">Maquillaje y Rostro</option>
+                  <option value="Ropa Interior y Moda">Ropa Interior y Moda</option>
+                  <option value="Hogar y Despensa">Hogar y Despensa</option>
+                </select>
+              </div>
+              <div class="field-item">
+                <label for="newProdTitle">Título del producto</label>
+                <input type="text" id="newProdTitle" placeholder="Ej. Fragancia de campaña" required />
+              </div>
+              <div class="field-item">
+                <label for="newProdImg">URL de imagen (opcional)</label>
+                <input type="url" id="newProdImg" placeholder="https://..." />
+              </div>
+              <div class="field-item">
+                <label for="newProdLink">Enlace directo de compra (opcional)</label>
+                <input type="url" id="newProdLink" placeholder="https://..." />
+              </div>
+            </div>
+            <div class="field-item">
+              <label for="newProdDesc">Descripción breve</label>
+              <textarea id="newProdDesc" placeholder="Detalles de la revista o campaña..."></textarea>
+            </div>
+            <div>
+              <button class="btn btn-dark btn-sm" type="submit">+ Guardar producto</button>
+            </div>
+          </form>
+
+          <div class="box-card">
+            <div style="font-weight: 800; font-size: 15px;">Productos registrados</div>
+            <div id="adminProductList" style="display: flex; flex-direction: column; gap: 8px;"></div>
+          </div>
+        </div>
+
+        <!-- 3. Cápsulas y Videos -->
+        <div id="tab-videos" class="admin-pane" style="display: none;">
+          <form class="box-card" id="videoForm">
+            <div style="font-weight: 800; font-size: 15px;">Agregar cápsula o video de marca</div>
+            <div class="fields-grid">
+              <div class="field-item">
+                <label for="newVidBrand">Marca</label>
+                <select id="newVidBrand" required></select>
+              </div>
+              <div class="field-item">
+                <label for="newVidTitle">Título de la cápsula</label>
+                <input type="text" id="newVidTitle" placeholder="Ej. Cápsula Belcorp • Perfumería y Maquillaje" required />
+              </div>
+              <div class="field-item">
+                <label for="newVidDesc">Descripción breve</label>
+                <input type="text" id="newVidDesc" placeholder="Ej. Novedades de campaña y compra directa" />
+              </div>
+              <div class="field-item">
+                <label for="newVidUrl">Enlace de video (YouTube, MP4 o tienda oficial)</label>
+                <input type="url" id="newVidUrl" placeholder="https://..." required />
+              </div>
+            </div>
+            <div>
+              <button class="btn btn-dark btn-sm" type="submit">+ Agregar cápsula</button>
+            </div>
+          </form>
+
+          <div class="box-card">
+            <div style="font-weight: 800; font-size: 15px;">Cápsulas registradas</div>
+            <div id="adminVideoList" style="display: flex; flex-direction: column; gap: 8px;"></div>
+          </div>
+        </div>
+
+        <!-- 4. Seguridad y PIN -->
+        <div id="tab-security" class="admin-pane" style="display: none;">
+          <form class="box-card" id="pinChangeForm">
+            <div style="font-weight: 800; font-size: 15px;">Cambiar contraseña / clave PIN</div>
+            <div class="fields-grid">
+              <div class="field-item">
+                <label for="curPinInput">Clave PIN actual</label>
+                <input type="password" id="curPinInput" inputmode="numeric" placeholder="PIN actual" required />
+              </div>
+              <div class="field-item">
+                <label for="nxtPinInput">Nueva clave PIN (mínimo 4 dígitos)</label>
+                <input type="password" id="nxtPinInput" inputmode="numeric" minlength="4" placeholder="Nueva clave PIN" required />
+              </div>
+              <div class="field-item">
+                <label for="chkPinInput">Confirmar nueva clave PIN</label>
+                <input type="password" id="chkPinInput" inputmode="numeric" minlength="4" placeholder="Repite la nueva clave PIN" required />
+              </div>
+            </div>
+            <div>
+              <button class="btn btn-dark btn-sm" type="submit">✓ Actualizar clave PIN</button>
+            </div>
+          </form>
+
+          <form class="box-card" id="waUpdateForm">
+            <div style="font-weight: 800; font-size: 15px;">Número de WhatsApp</div>
+            <div class="fields-grid">
+              <div class="field-item">
+                <label for="waDigitsInput">Número con indicativo país (solo dígitos)</label>
+                <input type="text" id="waDigitsInput" required />
+              </div>
+              <div class="field-item">
+                <label for="waLabelInput">Texto visible del teléfono</label>
+                <input type="text" id="waLabelInput" required />
+              </div>
+            </div>
+            <div>
+              <button class="btn btn-teal btn-sm" type="submit">✓ Guardar WhatsApp</button>
+            </div>
+          </form>
+
+          <div class="box-card">
+            <div style="font-weight: 800; font-size: 15px;">Exportar archivo index.html</div>
+            <p class="sec-sub">
+              Descarga un archivo <strong>index.html</strong> con todos tus cambios y tu nueva clave PIN embebidos directamente en el archivo.
+            </p>
+            <div class="btn-pair">
+              <button class="btn btn-dark" id="exportUpdatedHtmlBtn" type="button">⬇ Descargar index.html actualizado</button>
+              <button class="btn btn-danger-outline btn-sm" id="resetDefaultsBtn" type="button">Restaurar datos iniciales</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       ESTADO, RESPALDO VISUAL SVG Y RENDERIZADO PÚBLICO / PRIVADO
+       ========================================================================= */
+    const STORAGE_KEY = "neifer_catalogos_vigente_2026";
+
+    const CATEGORIES = [
+      { label: "Todo", icon: "" },
+      { label: "Perfumería", icon: "🧴" },
+      { label: "Maquillaje y Rostro", icon: "✨" },
+      { label: "Ropa Interior y Moda", icon: "👚" },
+      { label: "Hogar y Despensa", icon: "🏠" }
+    ];
+
+    function makeArtworkSvg(title, subtitle, c1, c2, tag) {
+      const safeTitle = String(title || "Catálogo").slice(0, 28).replace(/[<>&"]/g, "");
+      const safeSub = String(subtitle || "Revista Oficial").slice(0, 38).replace(/[<>&"]/g, "");
+      const safeTag = String(tag || "CATÁLOGO OFICIAL").slice(0, 26).replace(/[<>&"]/g, "");
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450"><defs><linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect width="800" height="450" fill="url(#bgGrad)"/><circle cx="680" cy="80" r="145" fill="rgba(255,255,255,0.1)"/><circle cx="110" cy="390" r="165" fill="rgba(255,255,255,0.08)"/><rect x="42" y="42" width="716" height="366" rx="24" fill="rgba(9,13,22,0.24)" stroke="rgba(255,255,255,0.28)" stroke-width="2"/><text x="80" y="128" fill="rgba(255,255,255,0.9)" font-family="sans-serif" font-size="20" font-weight="800" letter-spacing="2">${safeTag}</text><text x="80" y="210" fill="#ffffff" font-family="sans-serif" font-size="42" font-weight="800">${safeTitle}</text><text x="80" y="266" fill="rgba(255,255,255,0.92)" font-family="sans-serif" font-size="22" font-weight="500">${safeSub}</text><rect x="80" y="314" width="250" height="40" rx="20" fill="rgba(255,255,255,0.2)"/><text x="205" y="340" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="15" font-weight="700">ASESOR AUTORIZADO</text></svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    const INITIAL_STATE = {
+      pin: "2026",
+      waDigits: "573008057874",
+      waDisplay: "+57 300 805 7874",
+      brands: [
+        {
+          id: "belcorp",
+          name: "Belcorp",
+          sub: "Ésika • L'Bel • Cyzone",
+          categories: ["Perfumería", "Maquillaje y Rostro"],
+          campaign: "Campaña Vigente • Belcorp",
+          url: "https://esika.tiendabelcorp.com.co",
+          active: true,
+          image: makeArtworkSvg("Belcorp", "Ésika • L'Bel • Cyzone", "#be123c", "#881337", "PERFUMERÍA Y BELLEZA"),
+          desc: "Perfumería, maquillaje y cuidado del rostro de Ésika, L'Bel y Cyzone con envío directo."
+        },
+        {
+          id: "leonisa",
+          name: "Leonisa",
+          sub: "Ropa interior, fajas y moda",
+          categories: ["Ropa Interior y Moda"],
+          campaign: "Campaña Vigente • Leonisa",
+          url: "https://www.leonisa.com.co",
+          active: true,
+          image: makeArtworkSvg("Leonisa", "Ropa interior, fajas y moda", "#6d28d9", "#4c1d95", "ROPA INTERIOR Y MODA"),
+          desc: "Prendas de revista diseñadas para ajuste, confort y estilo diario con compra directa."
+        },
+        {
+          id: "novaventa",
+          name: "Novaventa",
+          sub: "Hogar, cocina y despensa",
+          categories: ["Hogar y Despensa"],
+          campaign: "Campaña Vigente • Novaventa",
+          url: "https://www.novaventa.com.co",
+          active: true,
+          image: makeArtworkSvg("Novaventa", "Hogar, cocina y despensa", "#ea580c", "#9a3412", "HOGAR Y DESPENSA"),
+          desc: "Soluciones prácticas para el hogar, cocina y despensa con entrega a domicilio."
+        },
+        {
+          id: "natura",
+          name: "Natura",
+          sub: "Cosmética y cuidado personal",
+          categories: ["Perfumería", "Maquillaje y Rostro"],
+          campaign: "Próxima activación • Natura",
+          url: "https://www.natura.com.co",
+          active: false,
+          image: makeArtworkSvg("Natura", "Cosmética y cuidado personal", "#0f766e", "#115e59", "CUIDADO PERSONAL"),
+          desc: "Catálogo de cuidado diario y fragancias listo para activar en campaña."
+        },
+        {
+          id: "avon",
+          name: "Avon",
+          sub: "Belleza, fragancias y hogar",
+          categories: ["Perfumería", "Maquillaje y Rostro", "Hogar y Despensa"],
+          campaign: "Próxima activación • Avon",
+          url: "https://www.avon.com.co",
+          active: false,
+          image: makeArtworkSvg("Avon", "Belleza, fragancias y hogar", "#db2777", "#831843", "BELLEZA Y HOGAR"),
+          desc: "Fragancias, maquillaje y hogar de Avon preparados para habilitarse en campaña."
+        }
+      ],
+      products: [
+        {
+          id: "prod_belcorp_perf",
+          brandId: "belcorp",
+          category: "Perfumería",
+          title: "Perfumería Oficial Belcorp",
+          desc: "Fragancias de campaña Ésika, L'Bel y Cyzone con compra directa.",
+          image: makeArtworkSvg("Perfumería Belcorp", "Ésika • L'Bel • Cyzone", "#e11d48", "#881337", "PERFUMERÍA"),
+          link: "https://esika.tiendabelcorp.com.co"
+        },
+        {
+          id: "prod_belcorp_maq",
+          brandId: "belcorp",
+          category: "Maquillaje y Rostro",
+          title: "Maquillaje y Rostro Belcorp",
+          desc: "Maquillaje y cuidado facial de la revista vigente Belcorp.",
+          image: makeArtworkSvg("Maquillaje y Rostro", "Cuidado facial y color", "#be123c", "#4c0519", "MAQUILLAJE Y ROSTRO"),
+          link: "https://lbel.tiendabelcorp.com.co"
+        },
+        {
+          id: "prod_leonisa_ropa",
+          brandId: "leonisa",
+          category: "Ropa Interior y Moda",
+          title: "Ropa Interior y Moda Leonisa",
+          desc: "Ropa interior, fajas y moda con envío directo a domicilio.",
+          image: makeArtworkSvg("Ropa Interior y Moda", "Ajuste y confort Leonisa", "#7c3aed", "#4c1d95", "ROPA INTERIOR Y MODA"),
+          link: "https://www.leonisa.com.co"
+        },
+        {
+          id: "prod_novaventa_hogar",
+          brandId: "novaventa",
+          category: "Hogar y Despensa",
+          title: "Hogar y Despensa Novaventa",
+          desc: "Artículos prácticos para el hogar, cocina y despensa.",
+          image: makeArtworkSvg("Hogar y Despensa", "Practicidad para tu hogar", "#ea580c", "#7c2d12", "HOGAR Y DESPENSA"),
+          link: "https://www.novaventa.com.co"
+        }
+      ],
+      videos: [
+        {
+          id: "vid_belcorp",
+          brandId: "belcorp",
+          chip: "BELCORP",
+          icon: "🧴",
+          tone: "theme-belcorp",
+          title: "Cápsula Belcorp • Perfumes y Maquillaje",
+          desc: "Compra directo con envío a casa en Ésika, L'Bel y Cyzone.",
+          url: "https://esika.tiendabelcorp.com.co"
+        },
+        {
+          id: "vid_leonisa",
+          brandId: "leonisa",
+          chip: "LEONISA",
+          icon: "👚",
+          tone: "theme-leonisa",
+          title: "Cápsula Leonisa • Ajuste y Confort",
+          desc: "Prendas de revista directas con envío a domicilio.",
+          url: "https://www.leonisa.com.co"
+        },
+        {
+          id: "vid_novaventa",
+          brandId: "novaventa",
+          chip: "NOVAVENTA",
+          icon: "🛍️",
+          tone: "theme-novaventa",
+          title: "Cápsula Novaventa • Hogar y Despensa",
+          desc: "Soluciones para el hogar y cocina en la revista oficial.",
+          url: "https://www.novaventa.com.co"
+        }
+      ]
+    };
+
+    // __EMBEDDED_STATE__
+
+    let appState = loadAppState();
+    let activeCategory = "Todo";
+    let activeBrandId = "all";
+    let searchTerm = "";
+    let unlockedAdmin = false;
+
+    function cloneInitial() {
+      return JSON.parse(JSON.stringify(INITIAL_STATE));
+    }
+
+    function loadAppState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) return sanitizeState(JSON.parse(saved));
+      } catch (e) {}
+      if (typeof EMBEDDED_STATE !== "undefined" && EMBEDDED_STATE) {
+        return sanitizeState(EMBEDDED_STATE);
+      }
+      return cloneInitial();
+    }
+
+    function sanitizeState(raw) {
+      const def = cloneInitial();
+      if (!raw || typeof raw !== "object") return def;
+      return {
+        pin: typeof raw.pin === "string" && raw.pin.trim().length >= 4 ? raw.pin.trim() : def.pin,
+        waDigits: typeof raw.waDigits === "string" && raw.waDigits.trim() ? raw.waDigits.trim().replace(/\D/g, "") : def.waDigits,
+        waDisplay: typeof raw.waDisplay === "string" && raw.waDisplay.trim() ? raw.waDisplay.trim() : def.waDisplay,
+        brands: Array.isArray(raw.brands) && raw.brands.length ? raw.brands : def.brands,
+        products: Array.isArray(raw.products) ? raw.products : def.products,
+        videos: Array.isArray(raw.videos) ? raw.videos : def.videos
+      };
+    }
+
+    function persistState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {}
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function waLink(text) {
+      const num = appState.waDigits || "573008057874";
+      return `https://wa.me/${num}?text=${encodeURIComponent(text)}`;
+    }
+
+    function findBrand(id) {
+      return appState.brands.find((b) => b.id === id) || appState.brands[0];
+    }
+
+    function fallbackSvgByCategory(catName, brand) {
+      const bName = brand ? brand.name : "Catálogo";
+      const palette = {
+        "Perfumería": ["#e11d48", "#881337", "PERFUMERÍA"],
+        "Maquillaje y Rostro": ["#be123c", "#4c0519", "MAQUILLAJE Y ROSTRO"],
+        "Ropa Interior y Moda": ["#7c3aed", "#4c1d95", "ROPA INTERIOR Y MODA"],
+        "Hogar y Despensa": ["#ea580c", "#7c2d12", "HOGAR Y DESPENSA"]
+      };
+      const [c1, c2, tag] = palette[catName] || ["#0f172a", "#1e293b", "CATÁLOGO OFICIAL"];
+      return makeArtworkSvg(bName, catName || "Campaña Vigente", c1, c2, tag);
+    }
+
+    function passesFilter(brand, textBlob, explicitCat = "") {
+      const q = searchTerm.trim().toLowerCase();
+      const catMatches =
+        activeCategory === "Todo" ||
+        explicitCat === activeCategory ||
+        (brand && Array.isArray(brand.categories) && brand.categories.includes(activeCategory));
+
+      if (!catMatches) return false;
+      if (!q) return true;
+      return textBlob.toLowerCase().includes(q);
+    }
+
+    function renderAll() {
+      document.getElementById("floatWaDisplay").textContent = appState.waDisplay;
+      document.getElementById("topWaBtn").href = waLink(
+        "Hola Neifer, quiero información sobre los catálogos oficiales de campaña."
+      );
+      document.getElementById("floatWaBtn").href = waLink(
+        "Hola Neifer, necesito asistencia directa con los catálogos."
+      );
+
+      renderCategories();
+      renderCampaigns();
+      renderBrandPills();
+      renderProducts();
+      renderVideos();
+
+      if (unlockedAdmin) {
+        renderAdminAll();
+      }
+    }
+
+    function renderCategories() {
+      const row = document.getElementById("categoryFilterRow");
+      row.innerHTML = "";
+
+      CATEGORIES.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `cat-pill ${activeCategory === cat.label ? "active" : ""}`;
+        btn.innerHTML = cat.icon ? `<span>${cat.icon}</span><span>${escapeHtml(cat.label)}</span>` : `<span>${escapeHtml(cat.label)}</span>`;
+        btn.onclick = () => {
+          activeCategory = cat.label;
+          renderCategories();
+          renderCampaigns();
+          renderProducts();
+          renderVideos();
+        };
+        row.appendChild(btn);
+      });
+    }
+
+    function renderCampaigns() {
+      const grid = document.getElementById("campaignsGrid");
+      grid.innerHTML = "";
+
+      const list = appState.brands.filter((b) => {
+        const blob = `${b.name} ${b.sub} ${b.campaign} ${b.desc} ${(b.categories || []).join(" ")}`;
+        return passesFilter(b, blob);
+      });
+
+      if (!list.length) {
+        grid.innerHTML = `<div class="box-card" style="grid-column: 1 / -1;"><p class="campaign-desc">No hay revistas que coincidan con el filtro.</p></div>`;
+        return;
+      }
+
+      list.forEach((b) => {
+        const card = document.createElement("article");
+        card.className = `campaign-card ${b.active ? "" : "soon-card"}`;
+
+        const badgeClass = b.active ? "active" : "soon";
+        const badgeText = b.active ? "Activa" : "Próximamente";
+        const fallbackImg = fallbackSvgByCategory((b.categories && b.categories[0]) || "Campaña", b);
+        const msg = `Hola Neifer, quiero comprar en la campaña de ${b.name}.`;
+
+        card.innerHTML = `
+          <div class="campaign-media">
+            <img src="${escapeHtml(b.image || fallbackImg)}" alt="${escapeHtml(b.name)}" loading="lazy" />
+          </div>
+          <div class="campaign-body">
+            <div class="campaign-head">
+              <div>
+                <h3 class="campaign-name">${escapeHtml(b.name)}</h3>
+                <div class="campaign-sub">${escapeHtml(b.sub)}</div>
+              </div>
+              <span class="status-badge ${badgeClass}">${badgeText}</span>
+            </div>
+            <span class="cycle-pill">${escapeHtml(b.campaign)}</span>
+            <p class="campaign-desc">${escapeHtml(b.desc)}</p>
+            <div class="btn-pair">
+              ${
+                b.active && b.url
+                  ? `<a class="btn btn-dark btn-sm" href="${escapeHtml(b.url)}" target="_blank" rel="noopener noreferrer">Ir a tienda</a>`
+                  : `<button class="btn btn-sm" type="button" disabled style="opacity:0.6;cursor:not-allowed;">Disponible pronto</button>`
+              }
+              <a class="btn btn-wa btn-sm" href="${waLink(msg)}" target="_blank" rel="noopener noreferrer">Consultar</a>
+            </div>
+          </div>
+        `;
+
+        const img = card.querySelector("img");
+        img.addEventListener("error", () => {
+          img.src = fallbackImg;
+        });
+
+        grid.appendChild(card);
+      });
+    }
+
+    function renderBrandPills() {
+      const row = document.getElementById("brandFilterRow");
+      row.innerHTML = "";
+
+      const allBtn = document.createElement("button");
+      allBtn.type = "button";
+      allBtn.className = `cat-pill ${activeBrandId === "all" ? "active" : ""}`;
+      allBtn.textContent = "Todas";
+      allBtn.onclick = () => {
+        activeBrandId = "all";
+        renderBrandPills();
+        renderProducts();
+      };
+      row.appendChild(allBtn);
+
+      appState.brands.forEach((b) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `cat-pill ${activeBrandId === b.id ? "active" : ""}`;
+        btn.textContent = b.name;
+        btn.onclick = () => {
+          activeBrandId = b.id;
+          renderBrandPills();
+          renderProducts();
+        };
+        row.appendChild(btn);
+      });
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("productsGrid");
+      grid.innerHTML = "";
+
+      const list = appState.products.filter((p) => {
+        if (activeBrandId !== "all" && p.brandId !== activeBrandId) return false;
+        const brand = findBrand(p.brandId);
+        const blob = `${p.title} ${p.desc} ${p.category || ""} ${brand ? brand.name : ""} ${brand ? brand.sub : ""}`;
+        return passesFilter(brand, blob, p.category || "");
+      });
+
+      if (!list.length) {
+        grid.innerHTML = `<div class="box-card" style="grid-column: 1 / -1;"><p class="campaign-desc">No hay productos que coincidan con los filtros.</p></div>`;
+        return;
+      }
+
+      list.forEach((p) => {
+        const brand = findBrand(p.brandId);
+        const buyHref = (p.link && p.link.trim()) || (brand && brand.url) || waLink(`Hola Neifer, quiero pedir: ${p.title}`);
+        const waHref = waLink(`Hola Neifer, quiero consultar sobre "${p.title}" (${brand ? brand.name : "Catálogo"}).`);
+        const fallbackImg = fallbackSvgByCategory(p.category || "Campaña", brand);
+
+        const card = document.createElement("article");
+        card.className = "product-card";
+        card.innerHTML = `
+          <div class="product-thumb">
+            <span class="product-brand-tag">${escapeHtml(brand ? brand.name : "Catálogo")}</span>
+            <img src="${escapeHtml(p.image || fallbackImg)}" alt="${escapeHtml(p.title)}" loading="lazy" />
+          </div>
+          <div class="product-body">
+            <span class="product-cat-label">${escapeHtml(p.category || "Campaña")}</span>
+            <h3 class="product-title">${escapeHtml(p.title)}</h3>
+            <p class="product-desc">${escapeHtml(p.desc)}</p>
+            <div class="btn-pair" style="margin-top:6px;">
+              <a class="btn btn-dark btn-sm" href="${escapeHtml(buyHref)}" target="_blank" rel="noopener noreferrer">Pedir ahora</a>
+              <a class="btn btn-wa btn-sm" href="${waHref}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            </div>
+          </div>
+        `;
+
+        const img = card.querySelector("img");
+        img.addEventListener("error", () => {
+          img.src = fallbackImg;
+        });
+
+        grid.appendChild(card);
+      });
+    }
+
+    function renderVideos() {
+      const grid = document.getElementById("videosGrid");
+      grid.innerHTML = "";
+
+      const list = appState.videos.filter((v) => {
+        const brand = findBrand(v.brandId);
+        const blob = `${v.chip || ""} ${v.title} ${v.desc} ${brand ? brand.name : ""} ${brand ? brand.sub : ""}`;
+        return passesFilter(brand, blob);
+      });
+
+      if (!list.length) {
+        grid.innerHTML = `<div class="box-card" style="grid-column: 1 / -1;"><p class="campaign-desc">No hay cápsulas de video para este filtro.</p></div>`;
+        return;
+      }
+
+      list.forEach((v) => {
+        const brand = findBrand(v.brandId);
+        const tone = v.tone || `theme-${brand ? brand.id : "belcorp"}`;
+        const chip = v.chip || (brand ? brand.name.toUpperCase() : "REVISTA");
+        const storeHref = (brand && brand.url) || v.url || "#";
+
+        const card = document.createElement("article");
+        card.className = `video-card ${tone}`;
+        card.innerHTML = `
+          <div class="video-top">
+            <span class="video-chip">${escapeHtml(chip)}</span>
+            <button class="video-play-circle" type="button" aria-label="Abrir cápsula">▶</button>
+          </div>
+          <div class="video-center">
+            <div class="video-icon-box" aria-hidden="true">${escapeHtml(v.icon || "🎬")}</div>
+            <h3 class="video-heading">${escapeHtml(v.title)}</h3>
+            <p class="video-copy">${escapeHtml(v.desc)}</p>
+          </div>
+          <div class="video-foot">
+            <button class="btn-play-link" type="button">Ver video →</button>
+            ${
+              storeHref !== "#"
+                ? `<a class="video-chip" href="${escapeHtml(storeHref)}" target="_blank" rel="noopener noreferrer">Tienda</a>`
+                : ""
+            }
+          </div>
+        `;
+
+        const openPlayer = () => openVideoModal(v, brand);
+        card.querySelector(".video-play-circle").addEventListener("click", openPlayer);
+        card.querySelector(".btn-play-link").addEventListener("click", openPlayer);
+
+        grid.appendChild(card);
+      });
+    }
+
+    /* =========================================================================
+       MODAL DE VIDEO (YOUTUBE / MP4 / ENLACE DIRECTO)
+       ========================================================================= */
+    const videoModal = document.getElementById("videoModal");
+    const videoStage = document.getElementById("videoStage");
+
+    function getYouTubeId(url) {
+      if (!url) return "";
+      const match = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+      return match ? match[1] : "";
+    }
+
+    function openVideoModal(vid, brand) {
+      document.getElementById("videoModalTitle").textContent = vid.title;
+      document.getElementById("videoModalSub").textContent = `${brand ? brand.name : "Marca"} • ${vid.desc || "Cápsula de campaña"}`;
+      document.getElementById("videoModalStoreLink").href = (brand && brand.url) || vid.url || "#";
+      document.getElementById("videoModalWaLink").href = waLink(
+        `Hola Neifer, vi la cápsula "${vid.title}" de ${brand ? brand.name : "campaña"} y quiero asesoría.`
+      );
+
+      const ytId = getYouTubeId(vid.url);
+      if (ytId) {
+        videoStage.innerHTML = `<iframe src="https://www.youtube.com/embed/${escapeHtml(ytId)}?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+      } else if (/\.(mp4|webm|ogg)(\?|$)/i.test(vid.url || "")) {
+        videoStage.innerHTML = `<video src="${escapeHtml(vid.url)}" controls autoplay playsinline></video>`;
+      } else {
+        videoStage.innerHTML = `
+          <div style="padding:24px;text-align:center;color:#ffffff;display:flex;flex-direction:column;gap:12px;align-items:center;">
+            <div style="font-size:17px;font-weight:800;">${escapeHtml(vid.title)}</div>
+            <div style="font-size:13px;color:#cbd5e1;max-width:440px;">${escapeHtml(vid.desc || "Consulta la campaña oficial de la marca.")}</div>
+            <a class="btn btn-sm" style="background:#ffffff;color:#0f172a;" href="${escapeHtml(vid.url || (brand && brand.url) || "#")}" target="_blank" rel="noopener noreferrer">Abrir enlace de campaña</a>
+          </div>
+        `;
+      }
+
+      videoModal.classList.add("open");
+    }
+
+    document.getElementById("closeVideoModalBtn").addEventListener("click", () => {
+      videoStage.innerHTML = "";
+      videoModal.classList.remove("open");
+    });
+
+    /* =========================================================================
+       BÚSQUEDA Y LIMPIEZA
+       ========================================================================= */
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchTerm = e.target.value;
+      renderCampaigns();
+      renderProducts();
+      renderVideos();
+    });
+
+    document.getElementById("clearFilterBtn").addEventListener("click", () => {
+      searchTerm = "";
+      activeCategory = "Todo";
+      activeBrandId = "all";
+      document.getElementById("searchInput").value = "";
+      renderAll();
+    });
+
+    /* =========================================================================
+       PANEL PRIVADO, CAMBIO DE PIN Y DESCARGA DE INDEX.HTML ACTUALIZADO
+       ========================================================================= */
+    const pinModal = document.getElementById("pinModal");
+    const adminModal = document.getElementById("adminModal");
+    const pinEntry = document.getElementById("pinEntry");
+    const pinError = document.getElementById("pinError");
+
+    function setAdminNotice(kind, text) {
+      const ok = document.getElementById("adminAlertOk");
+      const err = document.getElementById("adminAlertErr");
+      ok.classList.remove("show");
+      err.classList.remove("show");
+      if (kind === "ok") {
+        ok.textContent = text;
+        ok.classList.add("show");
+      } else {
+        err.textContent = text;
+        err.classList.add("show");
+      }
+    }
+
+    function clearAdminNotices() {
+      document.getElementById("adminAlertOk").classList.remove("show");
+      document.getElementById("adminAlertErr").classList.remove("show");
+    }
+
+    document.getElementById("openAdminBtn").addEventListener("click", () => {
+      clearAdminNotices();
+      if (unlockedAdmin) {
+        renderAdminAll();
+        adminModal.classList.add("open");
+      } else {
+        pinError.classList.remove("show");
+        pinEntry.value = "";
+        pinModal.classList.add("open");
+        setTimeout(() => pinEntry.focus(), 50);
+      }
+    });
+
+    document.getElementById("closePinModalBtn").addEventListener("click", () => {
+      pinModal.classList.remove("open");
+    });
+
+    document.getElementById("closeAdminModalBtn").addEventListener("click", () => {
+      adminModal.classList.remove("open");
+    });
+
+    document.getElementById("pinForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (pinEntry.value.trim() === appState.pin) {
+        unlockedAdmin = true;
+        pinError.classList.remove("show");
+        pinModal.classList.remove("open");
+        clearAdminNotices();
+        renderAdminAll();
+        adminModal.classList.add("open");
+      } else {
+        pinError.classList.add("show");
+      }
+    });
+
+    document.querySelectorAll(".admin-tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        clearAdminNotices();
+        const target = btn.dataset.tab;
+        document.querySelectorAll(".admin-tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.querySelectorAll(".admin-pane").forEach((p) => {
+          p.style.display = p.id === `tab-${target}` ? "block" : "none";
+        });
+      });
+    });
+
+    function renderAdminAll() {
+      renderAdminCampaignForms();
+      populateBrandDropdowns();
+      renderAdminProducts();
+      renderAdminVideos();
+      document.getElementById("waDigitsInput").value = appState.waDigits;
+      document.getElementById("waLabelInput").value = appState.waDisplay;
+    }
+
+    function renderAdminCampaignForms() {
+      const container = document.getElementById("campaignFormsList");
+      container.innerHTML = "";
+
+      appState.brands.forEach((b) => {
+        const form = document.createElement("form");
+        form.className = "box-card";
+        form.innerHTML = `
+          <div style="font-weight:800;font-size:15px;">${escapeHtml(b.name)} <span style="font-weight:500;color:#64748b;">(${escapeHtml(b.sub)})</span></div>
+          <div class="fields-grid">
+            <div class="field-item">
+              <label>Campaña o ciclo</label>
+              <input type="text" name="campaign" value="${escapeHtml(b.campaign)}" required />
+            </div>
+            <div class="field-item">
+              <label>Enlace tienda oficial</label>
+              <input type="url" name="url" value="${escapeHtml(b.url)}" placeholder="https://..." />
+            </div>
+            <div class="field-item">
+              <label>Estado</label>
+              <select name="active">
+                <option value="true" ${b.active ? "selected" : ""}>Activa</option>
+                <option value="false" ${!b.active ? "selected" : ""}>Próximamente</option>
+              </select>
+            </div>
+            <div class="field-item">
+              <label>URL imagen personalizada (opcional)</label>
+              <input type="url" name="image" value="${b.image && b.image.startsWith("http") ? escapeHtml(b.image) : ""}" placeholder="https://..." />
+            </div>
+          </div>
+          <div class="field-item">
+            <label>Descripción</label>
+            <input type="text" name="desc" value="${escapeHtml(b.desc)}" />
+          </div>
+          <div>
+            <button class="btn btn-dark btn-sm" type="submit">✓ Guardar ${escapeHtml(b.name)}</button>
+          </div>
+        `;
+
+        form.addEventListener("submit", (ev) => {
+          ev.preventDefault();
+          const fd = new FormData(form);
+          b.campaign = String(fd.get("campaign") || "").trim() || b.campaign;
+          b.url = String(fd.get("url") || "").trim();
+          b.active = fd.get("active") === "true";
+          const imgVal = String(fd.get("image") || "").trim();
+          if (imgVal) {
+            b.image = imgVal;
+          } else if (!b.image || b.image.startsWith("http")) {
+            b.image = fallbackSvgByCategory((b.categories && b.categories[0]) || "Campaña", b);
+          }
+          b.desc = String(fd.get("desc") || "").trim();
+          persistState();
+          renderAll();
+          setAdminNotice("ok", `Cambios guardados en ${b.name}.`);
+        });
+
+        container.appendChild(form);
+      });
+    }
+
+    function populateBrandDropdowns() {
+      [document.getElementById("newProdBrand"), document.getElementById("newVidBrand")].forEach((sel) => {
+        if (!sel) return;
+        const prev = sel.value;
+        sel.innerHTML = appState.brands.map((b) => `<option value="${escapeHtml(b.id)}">${escapeHtml(b.name)}</option>`).join("");
+        if (prev && appState.brands.some((b) => b.id === prev)) sel.value = prev;
+      });
+    }
+
+    function renderAdminProducts() {
+      const list = document.getElementById("adminProductList");
+      list.innerHTML = "";
+      if (!appState.products.length) {
+        list.innerHTML = `<div class="campaign-desc">Sin productos registrados.</div>`;
+        return;
+      }
+
+      appState.products.forEach((p) => {
+        const b = findBrand(p.brandId);
+        const row = document.createElement("div");
+        row.className = "row-item";
+        row.innerHTML = `
+          <div>
+            <div style="font-weight:700;font-size:14px;">${escapeHtml(p.title)}</div>
+            <div style="font-size:12px;color:#64748b;">${escapeHtml(b ? b.name : "")} • ${escapeHtml(p.category || "")}</div>
+          </div>
+          <button class="btn btn-danger-outline btn-sm" type="button">Eliminar</button>
+        `;
+        row.querySelector("button").onclick = () => {
+          appState.products = appState.products.filter((item) => item.id !== p.id);
+          persistState();
+          renderAll();
+          setAdminNotice("ok", "Producto eliminado.");
+        };
+        list.appendChild(row);
+      });
+    }
+
+    document.getElementById("productForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const brandId = document.getElementById("newProdBrand").value;
+      const brand = findBrand(brandId);
+      const category = document.getElementById("newProdCat").value;
+      const title = document.getElementById("newProdTitle").value.trim();
+      const customImg = document.getElementById("newProdImg").value.trim();
+      const link = document.getElementById("newProdLink").value.trim();
+      const desc = document.getElementById("newProdDesc").value.trim();
+
+      if (!title) {
+        setAdminNotice("err", "Escribe el nombre del producto.");
+        return;
+      }
+
+      appState.products.unshift({
+        id: "prod_" + Date.now(),
+        brandId,
+        category,
+        title,
+        desc,
+        image: customImg || fallbackSvgByCategory(category, brand),
+        link
+      });
+
+      persistState();
+      e.target.reset();
+      populateBrandDropdowns();
+      renderAll();
+      setAdminNotice("ok", "Producto guardado correctamente.");
+    });
+
+    function renderAdminVideos() {
+      const list = document.getElementById("adminVideoList");
+      list.innerHTML = "";
+      if (!appState.videos.length) {
+        list.innerHTML = `<div class="campaign-desc">Sin cápsulas registradas.</div>`;
+        return;
+      }
+
+      appState.videos.forEach((v) => {
+        const b = findBrand(v.brandId);
+        const row = document.createElement("div");
+        row.className = "row-item";
+        row.innerHTML = `
+          <div>
+            <div style="font-weight:700;font-size:14px;">${escapeHtml(v.title)}</div>
+            <div style="font-size:12px;color:#64748b;">${escapeHtml(b ? b.name : "")}</div>
+          </div>
+          <button class="btn btn-danger-outline btn-sm" type="button">Eliminar</button>
+        `;
+        row.querySelector("button").onclick = () => {
+          appState.videos = appState.videos.filter((item) => item.id !== v.id);
+          persistState();
+          renderAll();
+          setAdminNotice("ok", "Cápsula eliminada.");
+        };
+        list.appendChild(row);
+      });
+    }
+
+    document.getElementById("videoForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const brandId = document.getElementById("newVidBrand").value;
+      const brand = findBrand(brandId);
+      const title = document.getElementById("newVidTitle").value.trim();
+      const desc = document.getElementById("newVidDesc").value.trim();
+      const url = document.getElementById("newVidUrl").value.trim();
+
+      if (!title || !url) {
+        setAdminNotice("err", "Completa el título y el enlace de la cápsula.");
+        return;
+      }
+
+      const iconMap = {
+        belcorp: "🧴",
+        leonisa: "👚",
+        novaventa: "🛍️",
+        natura: "🌿",
+        avon: "✨"
+      };
+
+      appState.videos.unshift({
+        id: "vid_" + Date.now(),
+        brandId,
+        chip: brand ? brand.name.toUpperCase() : "REVISTA",
+        icon: iconMap[brandId] || "🎬",
+        tone: `theme-${brandId}`,
+        title,
+        desc: desc || `Cápsula de campaña de ${brand ? brand.name : "la marca"}.`,
+        url
+      });
+
+      persistState();
+      e.target.reset();
+      populateBrandDropdowns();
+      renderAll();
+      setAdminNotice("ok", "Cápsula agregada correctamente.");
+    });
+
+    document.getElementById("pinChangeForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const cur = document.getElementById("curPinInput").value.trim();
+      const nxt = document.getElementById("nxtPinInput").value.trim();
+      const chk = document.getElementById("chkPinInput").value.trim();
+
+      if (cur !== appState.pin) {
+        setAdminNotice("err", "La clave PIN actual no coincide.");
+        return;
+      }
+      if (nxt.length < 4) {
+        setAdminNotice("err", "La nueva clave PIN debe tener al menos 4 caracteres.");
+        return;
+      }
+      if (nxt !== chk) {
+        setAdminNotice("err", "La confirmación no coincide con la nueva clave PIN.");
+        return;
+      }
+
+      appState.pin = nxt;
+      persistState();
+      e.target.reset();
+      setAdminNotice("ok", "Clave PIN actualizada. Descarga el index.html para fijarla en el archivo.");
+    });
+
+    document.getElementById("waUpdateForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const digits = document.getElementById("waDigitsInput").value.replace(/\D/g, "");
+      const label = document.getElementById("waLabelInput").value.trim();
+      if (digits.length < 8) {
+        setAdminNotice("err", "Ingresa un número de WhatsApp válido con indicativo.");
+        return;
+      }
+      appState.waDigits = digits;
+      appState.waDisplay = label || ("+" + digits);
+      persistState();
+      renderAll();
+      setAdminNotice("ok", "Número de WhatsApp guardado.");
+    });
+
+    document.getElementById("resetDefaultsBtn").addEventListener("click", () => {
+      const keptPin = appState.pin;
+      appState = cloneInitial();
+      appState.pin = keptPin;
+      persistState();
+      renderAll();
+      setAdminNotice("ok", "Datos restaurados conservando tu clave PIN actual.");
+    });
+
+    function buildExportHtml() {
+      const jsonEmbedded = JSON.stringify(appState, null, 2).replace(/<\/script>/gi, "<\\/script>");
+      const docClone = document.documentElement.cloneNode(true);
+      ["#videoModal", "#pinModal", "#adminModal"].forEach((sel) => {
+        const m = docClone.querySelector(sel);
+        if (m) m.classList.remove("open");
+      });
+      const scripts = docClone.querySelectorAll("script");
+      const lastScript = scripts[scripts.length - 1];
+      if (lastScript) {
+        lastScript.textContent = lastScript.textContent.replace(
+          "// __EMBEDDED_STATE__",
+          `const EMBEDDED_STATE = ${jsonEmbedded};`
+        );
+      }
+      return "<!DOCTYPE html>\n" + docClone.outerHTML;
+    }
+
+    function downloadIndexHtml() {
+      persistState();
+      const htmlStr = buildExportHtml();
+      const blob = new Blob([htmlStr], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "index.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      setAdminNotice("ok", "Archivo index.html descargado con todos tus cambios y tu clave PIN embebidos.");
+    }
+
+    document.getElementById("exportUpdatedHtmlBtn").addEventListener("click", downloadIndexHtml);
+    document.getElementById("headerDownloadHtmlBtn").addEventListener("click", downloadIndexHtml);
+
+    renderAll();
+  </script>
+</body>
+</html>
